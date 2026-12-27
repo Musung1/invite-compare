@@ -152,6 +152,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .nt{font-size:13px;color:#b3541e;margin:10px 0 0}
 @media(min-width:720px){.sel{max-width:560px}.tr{grid-template-columns:64px minmax(0,1fr) repeat(4,70px) 48px}.tr img{width:64px;height:78px}.tr .i b{font-size:15px}.tr.h{font-size:13px}}
 .dl summary{color:#8a5a34;font-weight:600;padding:8px 0;cursor:pointer}
+.cupl{display:flex;align-items:center;justify-content:center;height:48px;margin:12px 0 0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -159,6 +160,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
  <div class="seg" id="seg" role="group" aria-label="장수 고르기"><button type="button" data-q="0">150장</button><button type="button" data-q="1">200장</button><button type="button" data-q="2">250장</button></div>
 </div></header>
 <main class="wrap">
+ <a class="cupl" href="worldcup/">업체 월드컵으로 1~8등 정하기</a>
  <p class="guide">전부 2단 · 200장 20만원 이하 · 맘에 들면 ♥</p>
  <div id="filters"><div class="frow" id="f1" role="group" aria-label="조건"><button type="button" data-tg="t">식권 포함</button><button type="button" data-tg="m">모바일 무료</button><button type="button" data-ph="ph">사진 들어가는</button><button type="button" data-ph="np">사진 없는</button></div>
  <div class="sel"><select id="sv" aria-label="업체"></select><select id="sp" aria-label="가격"><option value="all">가격 전체</option><option value="100">10만 이하</option><option value="150">15만 이하</option></select><select id="ss" aria-label="정렬"><option value="rec">추천순</option><option value="cheap">싼 순</option></select></div>
@@ -308,6 +310,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-heart],[da
  if(t.dataset.tg){S[t.dataset.tg]=S[t.dataset.tg]?0:1;}else if(t.dataset.vw){S.vw=t.dataset.vw;}else if(t.dataset.ph){S.ph=S.ph===t.dataset.ph?'':t.dataset.ph;}else if(t.hasAttribute('data-reset')){S.pf='all';S.ph='';S.v='';S.t=0;S.m=0;}else return;
  save();renderTop();renderGrid();
 });
+const hv=location.hash.match(/^#v=(.+)/);if(hv){let n='';try{n=decodeURIComponent(hv[1]);}catch(e){}if(D.B.indexOf(n)>=0){S.v=n;S.tab='p';S.pf='all';S.ph='';S.t=0;S.m=0;S.q=1;}}
 renderTop();renderGrid();renderBar();
 })();
 </script>
